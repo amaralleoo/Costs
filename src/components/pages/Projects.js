@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react'
 
 import Message from '../layout/Message.js'
 import Container from '../layout/Container.js'
+import Loading from '../layout/Loading.js'
 import LinkButton from '../layout/LinkButton.js'
 import ProjectCard from '../project/ProjectCard.js'
 
@@ -10,7 +11,7 @@ import styles from './Projects.module.css'
 
 function Projects() {
     const [projects, setProjects] = useState([])
-
+    const[removerLoading, setRemoverLoading] = useState(false)
 
     const location = useLocation()
     let message = ''
@@ -19,18 +20,37 @@ function Projects() {
     }
 
     useEffect(() =>{
-        fetch('http://localhost:5000/projects', {
-            method: 'GET',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-        }).then((resp) => resp.json())
-        .then((data) => {
-            console.log(data)
-            setProjects(data)
-        })
-        .catch((err) => console.log(err)) 
+        setTimeout (() => {
+            fetch('http://localhost:5000/projects', {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            }).then((resp) => resp.json())
+                .then((data) => {
+                    console.log(data)
+                    setProjects(data)
+                    setRemoverLoading(true)
+                })
+                .catch((err) => console.log(err)) 
+        }, 300)
+        
     }, [])
+
+    function removeProject(id){
+
+        fetch(`http://localhost:5000/projects/${id}`,{
+            method: 'DELETE',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+        }).then(resp => resp.json)
+        .then(data => {
+            setProjects(projects.filter((project) => project.id !== id))
+        })
+        .catch(err => console.log(err))
+            
+    }
 
     return (
         <div className={styles.project_container}>
@@ -50,6 +70,11 @@ function Projects() {
                             key={project.id}
                         />
                     )}
+                    {!removerLoading && <Loading />}
+                    {removerLoading && projects.length === 0 && (
+                            <p>não há projetos cadastrados!</p>
+                        )
+                    }
             </Container>
         </div>
     )
