@@ -1,26 +1,26 @@
 {
   "projects": [
     {
-      "name": "teste",
-      "budget": "24000",
+      "name": "projeto atualizado",
+      "budget": "25000",
       "category": {
         "id": "2",
         "name": "Desenvolvimento"
       },
       "cost": 0,
       "services": [],
-      "id": 1
+      "id": 2
     },
     {
-      "name": "2",
-      "budget": "3232",
+      "name": "teste atualizado",
+      "budget": "12000",
       "category": {
-        "id": "1",
-        "name": "Infraestrutura"
+        "id": "3",
+        "name": "Design"
       },
       "cost": 0,
       "services": [],
-      "id": 2
+      "id": 3
     }
   ],
   "categories": [
