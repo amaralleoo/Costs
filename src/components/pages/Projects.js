@@ -28,7 +28,7 @@ function Projects() {
                     'Content-Type': 'application/json',
                 },
             }).then((resp) => resp.json())
-                .then(() => {
+                .then((data) => {
                     console.log(data)
                     setProjects(data)
                     setRemoverLoading(true)
