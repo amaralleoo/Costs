@@ -28,6 +28,10 @@
     flex-wrap: wrap;
 }
 
+.service_form_container {
+    width: 100%;
+}
+
 .btn {
     background-color: #222;
     color: #fff;
