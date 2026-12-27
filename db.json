@@ -18,8 +18,21 @@
         "id": "3",
         "name": "Design"
       },
-      "cost": 0,
-      "services": [],
+      "cost": 2790,
+      "services": [
+        {
+          "name": "teste 23",
+          "cost": "100",
+          "description": "faz isso",
+          "id": "072ba834-52b5-4887-ab43-817a27ade2f5"
+        },
+        {
+          "name": "teste 30",
+          "cost": "100",
+          "description": "faz isso",
+          "id": "224e9f87-679f-4a55-816d-a9521afb9a56"
+        }
+      ],
       "id": 3
     }
   ],
