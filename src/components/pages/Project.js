@@ -10,10 +10,12 @@ import Container from '../layout/Container'
 import ProjectForm from '../project/ProjectForm'
 import Message from '../layout/Message.js'
 import ServiceForm from '../service/ServiceForm.js'
+import ServiceCard from "../service/ServiceCard.js"
 
 function Project() {
     const {id} = useParams()
     const [project, setProject] = useState([])
+    const [services, setServices] = useState([])
     const [showProjectForm, setShowProjectForm] =  useState(false)
     const [showServiceForm, setShowServiceForm] =  useState(false)
     const [message, setMessage] = useState()
@@ -30,6 +32,7 @@ function Project() {
             .then((resp) => resp.json())
             .then((data) => {
                 setProject(data)
+                setServices(data.services)
             })
             .catch(err => console.log(err))
         }, 250)
@@ -62,6 +65,8 @@ function Project() {
         .catch(err => console.log(err))
     }
 
+    function removeService() {}
+    
     function toggleProjectForm() {
         setShowProjectForm(!showProjectForm)
     }
@@ -69,6 +74,7 @@ function Project() {
     function toggleServiceForm() {
         setShowServiceForm(!showServiceForm)
     }
+
 
     function createService (){
         setMessage('')
@@ -116,6 +122,7 @@ function Project() {
             // exibir os serviços
             setMessage('Serviço adicionado com sucesso!')
             setType('success')
+            setShowServiceForm(false)
         })
         .catch(err => console.log(err))
     }
@@ -168,7 +175,19 @@ function Project() {
                             </div>
                             <h2>Serviços</h2>
                             <Container className='start'>
-                                <p>Itens do serviço</p>
+                                    {services.length > 0 &&
+                                        services.map((service) => (
+                                            <ServiceCard
+                                                id={service.id}
+                                                name={service.name}
+                                                cost={service.cost}
+                                                description={service.description}
+                                                key={service.id}
+                                                handleRemove={removeService}
+                                            />
+                                        ))
+                                    }
+                                    {services.length === 0 && <p>Não há serviços cadastrados.</p>}
                             </Container>
                         </div>
                     </Container>
