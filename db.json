@@ -1,45 +1,22 @@
 {
   "projects": [
     {
-      "name": "projeto atualizado",
-      "budget": "25000",
+      "name": "teste",
+      "budget": "123455",
       "category": {
-        "id": "2",
-        "name": "Desenvolvimento"
+        "id": "1",
+        "name": "Infraestrutura"
       },
-      "cost": 0,
-      "services": [],
-      "id": 2
-    },
-    {
-      "name": "teste atualizado",
-      "budget": "12000",
-      "category": {
-        "id": "3",
-        "name": "Design"
-      },
-      "cost": 2990,
+      "cost": 424,
       "services": [
         {
-          "name": "teste 23",
-          "cost": "100",
-          "description": "faz isso",
-          "id": "072ba834-52b5-4887-ab43-817a27ade2f5"
-        },
-        {
-          "name": "teste 30",
-          "cost": "100",
-          "description": "faz isso",
-          "id": "224e9f87-679f-4a55-816d-a9521afb9a56"
-        },
-        {
-          "name": "contratar DEV ",
-          "cost": "200",
-          "description": "freela",
-          "id": "3aa6d376-e2f6-4eda-9d54-c1a5d10b2cd2"
+          "name": "teste",
+          "cost": "424",
+          "description": "fz",
+          "id": "0ed31493-b42f-4b6c-a9ce-65f11452585b"
         }
       ],
-      "id": 3
+      "id": 1
     }
   ],
   "categories": [
